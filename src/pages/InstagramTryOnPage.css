@@ -1,0 +1,786 @@
+/* Public Instagram try-on page (/t/:code). Everything is scoped under .igt so no other page
+   changes look; the variables are set on .igt (not :root), so the app's own --mt-* stay as they are. */
+
+.igt {
+  --mt-ink: #1c1b33;
+  --mt-purple: #3d2a6e;
+  --mt-purple-hover: #2e1f55;
+  --mt-gold: #e3a93b;
+  --mt-gold-text: #b8862a;
+  --mt-cream: #f5f3ee;
+  --mt-card: #ffffff;
+  --mt-muted: #6b6a7a;
+  --mt-line: #e7e3d9;
+  --mt-error: #b3261e;
+  --mt-error-bg: #fcedec;
+  --igt-head: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --igt-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mt-cream);
+  color: var(--mt-ink);
+  font-family: var(--igt-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.igt *,
+.igt *::before,
+.igt *::after {
+  box-sizing: border-box;
+}
+
+.igt--dark {
+  background: var(--mt-ink);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- header / footer */
+
+.igt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px
+    calc(16px + env(safe-area-inset-left));
+  background: var(--mt-ink);
+  color: #fff;
+}
+
+.igt--dark .igt-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.igt-header__shop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.igt-header__logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.igt-header__logo--initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mt-purple);
+  color: var(--mt-gold);
+  font-family: var(--igt-head);
+  font-weight: 700;
+}
+
+.igt-header__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--igt-head);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.igt-header__badge {
+  flex: none;
+  color: var(--mt-gold);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.igt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  color: var(--mt-muted);
+  font-size: 0.75rem;
+}
+
+.igt--dark .igt-footer {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.igt-footer__logo {
+  height: 18px;
+  width: auto;
+}
+
+.igt-footer__text {
+  color: var(--mt-gold-text);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.igt--dark .igt-footer__text {
+  color: var(--mt-gold);
+}
+
+/* ---------------------------------------------------------------- layout and type */
+
+.igt-main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));
+}
+
+.igt-center {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
+}
+
+.igt-heading {
+  margin-bottom: 20px;
+}
+
+.igt-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.igt-label {
+  display: block;
+  color: var(--mt-gold-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.igt--dark .igt-label {
+  color: var(--mt-gold);
+}
+
+.igt-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.igt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mt-line);
+}
+
+.igt--dark .igt-dot {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.igt-dot--active,
+.igt--dark .igt-dot--active {
+  background: var(--mt-gold);
+}
+
+.igt-h {
+  margin: 0;
+  font-family: var(--igt-head);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.igt-h--small {
+  font-size: 1.35rem;
+}
+
+.igt-bar {
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--mt-gold);
+}
+
+.igt-bar--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.igt-text {
+  margin: 12px 0 0;
+  color: var(--mt-muted);
+}
+
+.igt-gold {
+  color: var(--mt-gold);
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.igt-card {
+  margin: 0 0 16px;
+  padding: 24px 20px;
+  border: 1px solid var(--mt-line);
+  border-radius: 16px;
+  background: var(--mt-card);
+  box-shadow: 0 1px 2px rgba(28, 27, 51, 0.04), 0 8px 24px rgba(28, 27, 51, 0.04);
+  color: var(--mt-ink);
+}
+
+.igt-card--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.igt-card--center > .igt-btn,
+.igt-card--center .igt-store {
+  width: 100%;
+}
+
+.igt-card--center > .igt-btn {
+  margin-top: 20px;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.igt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  font-family: var(--igt-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.igt-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.igt-btn--primary {
+  background: var(--mt-purple);
+  color: #fff;
+}
+
+.igt-btn--primary:hover:not(:disabled),
+.igt-btn--primary:active:not(:disabled) {
+  background: var(--mt-purple-hover);
+}
+
+.igt-btn--secondary {
+  border: 1.5px solid var(--mt-purple);
+  background: #fff;
+  color: var(--mt-purple);
+}
+
+.igt-btn--on-dark {
+  border-color: #fff;
+}
+
+.igt-btn:focus-visible,
+.igt-pill:focus-visible,
+.igt-link:focus-visible,
+.igt-cam__shutter:focus-visible {
+  outline: 2px solid var(--mt-gold);
+  outline-offset: 2px;
+}
+
+.igt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.igt-link {
+  display: block;
+  min-height: 44px;
+  margin: 8px auto 0;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: var(--mt-purple);
+  font-family: var(--igt-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.igt-link--on-dark {
+  color: #fff;
+}
+
+.igt-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- city pills */
+
+.igt-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.igt-pill {
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--mt-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mt-ink);
+  font-family: var(--igt-body);
+  font-size: 1.02rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.igt-pill:hover:not(:disabled) {
+  border-color: var(--mt-purple);
+}
+
+.igt-pill--selected,
+.igt-pill--selected:disabled {
+  border-color: var(--mt-purple);
+  background: var(--mt-purple);
+  color: #fff;
+  opacity: 1;
+}
+
+.igt-pill:disabled:not(.igt-pill--selected) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- preview */
+
+.igt-preview {
+  padding: 12px;
+}
+
+.igt-preview__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--mt-cream);
+}
+
+.igt-preview__caption {
+  margin-top: 10px;
+  color: var(--mt-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.igt-voucher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--mt-gold);
+  border-radius: 8px;
+  background: #fbf4e6;
+  font-size: 0.92rem;
+}
+
+.igt-voucher__mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mt-gold);
+}
+
+/* ---------------------------------------------------------------- camera */
+
+.igt-cam {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.igt-cam__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0f0e1f;
+}
+
+.igt-cam__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.igt-cam__media--mirror {
+  transform: scaleX(-1);
+}
+
+.igt-cam__outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--mt-gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.igt-cam__marker {
+  fill: var(--mt-gold);
+  stroke: none;
+}
+
+.igt-cam__dash {
+  stroke-dasharray: 6 6;
+  stroke-width: 2;
+}
+
+.igt-cam__starting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.92rem;
+}
+
+.igt-cam__hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(28, 27, 51, 0.72);
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.igt-cam__hint--static {
+  position: static;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.igt-cam__shutter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.igt-cam__shutter span {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--mt-gold);
+  transition: transform 0.1s ease;
+}
+
+.igt-cam__shutter:active:not(:disabled) span {
+  transform: scale(0.92);
+}
+
+.igt-cam__shutter:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.igt-cam__upload {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 24px 0 8px;
+}
+
+.igt-cam__reason {
+  margin: 0;
+  font-family: var(--igt-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.igt-cam__privacy {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- number + consent */
+
+.igt-field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.igt-phone {
+  display: flex;
+  align-items: stretch;
+  min-height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--mt-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.igt-phone:focus-within {
+  border-color: var(--mt-purple);
+  box-shadow: 0 0 0 3px rgba(61, 42, 110, 0.12);
+}
+
+.igt-phone--invalid,
+.igt-phone--invalid:focus-within {
+  border-color: var(--mt-error);
+}
+
+.igt-phone__prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 14px;
+  border-right: 1px solid var(--mt-line);
+  background: var(--mt-cream);
+  color: var(--mt-ink);
+  font-weight: 600;
+}
+
+.igt-phone__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--mt-ink);
+  font-family: var(--igt-body);
+  font-size: 1.1rem; /* >= 16px: no zoom on iOS */
+  letter-spacing: 0.04em;
+}
+
+.igt-inline-error {
+  margin: 8px 0 0;
+  color: var(--mt-error);
+  font-size: 0.85rem;
+}
+
+.igt-consent {
+  margin-top: 20px;
+}
+
+.igt-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.igt-check input {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+}
+
+.igt-check__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 1.5px solid var(--mt-line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.igt-check__box svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--mt-gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.igt-check input:checked + .igt-check__box {
+  border-color: var(--mt-purple);
+  background: var(--mt-purple);
+}
+
+.igt-check input:checked + .igt-check__box svg {
+  opacity: 1;
+}
+
+.igt-check input:focus-visible + .igt-check__box {
+  outline: 2px solid var(--mt-gold);
+  outline-offset: 2px;
+}
+
+.igt-check__text {
+  color: var(--mt-ink);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.igt-privacy {
+  display: inline-block;
+  min-height: 44px;
+  margin-left: 36px;
+  padding: 10px 0;
+  color: var(--mt-purple);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.igt-confirm {
+  padding: 16px;
+  border: 1px solid var(--mt-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.igt-confirm__text {
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- messages */
+
+.igt-error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mt-error-bg);
+  color: var(--mt-error);
+  font-size: 0.92rem;
+}
+
+.igt-error--on-dark {
+  width: 100%;
+  margin: 0;
+}
+
+.igt-store {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.igt-store__address {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--mt-muted);
+  font-size: 0.95rem;
+}
+
+.igt-store__pin svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--mt-gold);
+  stroke-width: 2;
+}
+
+.igt-tick svg {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+  fill: none;
+  stroke: var(--mt-gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.igt-spinner {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border: 3px solid rgba(227, 169, 59, 0.22);
+  border-top-color: var(--mt-gold);
+  border-radius: 50%;
+  animation: igt-spin 1.1s linear infinite;
+}
+
+@keyframes igt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .igt-spinner {
+    animation-duration: 3s;
+  }
+}
+
+@media (min-width: 560px) {
+  .igt-main {
+    padding-top: 40px;
+  }
+}

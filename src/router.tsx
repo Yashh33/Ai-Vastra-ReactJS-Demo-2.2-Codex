@@ -21,6 +21,9 @@ const OutputViewerPage = lazy(() =>
 const RecentTryOnsPage = lazy(() =>
   import("./pages/RecentTryOnsPage").then((m) => ({ default: m.RecentTryOnsPage }))
 );
+const InstagramTryOnPage = lazy(() =>
+  import("./pages/InstagramTryOnPage").then((m) => ({ default: m.InstagramTryOnPage }))
+);
 const ScreenPage = lazy(() => import("./pages/ScreenPage").then((m) => ({ default: m.ScreenPage })));
 const UploadTestPage = lazy(() => import("./pages/UploadTestPage").then((m) => ({ default: m.UploadTestPage })));
 
@@ -38,6 +41,8 @@ export function AppRouter() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/screen/:shopId" element={<ScreenPage />} />
+        {/* Public Instagram try-on page (link in an Instagram DM): no login, no app shell. */}
+        <Route path="/t/:code" element={<InstagramTryOnPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>

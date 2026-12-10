@@ -7,6 +7,12 @@ const RELOAD_FLAG = "screenServiceWorkerRemoved";
 // Runtime cache of an earlier service worker version. Nothing writes to it any more.
 const OLD_IMAGE_CACHE = "supabase-images";
 
+// The public Instagram try-on page (/t/<code>) is opened once by customers, mostly inside
+// Instagram's in-app browser: no offline shell for them (it would download the whole app).
+function isPublicTryOnRoute() {
+  return window.location.pathname.startsWith("/t/");
+}
+
 function isScreenRoute() {
   return window.location.pathname.startsWith("/screen/");
 }
@@ -41,6 +47,8 @@ export function setUpServiceWorker() {
     });
     return;
   }
+
+  if (isPublicTryOnRoute()) return;
 
   // Only the production build ships /sw.js.
   if (!import.meta.env.PROD) return;
