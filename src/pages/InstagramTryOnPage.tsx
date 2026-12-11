@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { IgCamera } from "../components/igTryon/IgCamera";
+import { IgCamera, cameraWindowFor } from "../components/igTryon/IgCamera";
 import {
   GENERIC_ERROR,
   IgTryonError,
@@ -20,7 +20,6 @@ import {
   getStatus,
   isAllowedCity,
   isValidIndianMobile,
-  maskPhone,
   setCity,
   submitTryOn,
   type IgSession
@@ -179,6 +178,30 @@ function Tick() {
   );
 }
 
+/** Step 2 picture: the shop's own photo first, else the AI model image, else nothing.
+ *  The "AI preview" caption shows only under the AI model image. A picture that fails to load
+ *  falls through to the next one. */
+function PreviewImage({ pieceImageUrl, modelImageUrl }: { pieceImageUrl: string | null; modelImageUrl: string | null }) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const piece = pieceImageUrl && !failed.includes(pieceImageUrl) ? pieceImageUrl : null;
+  const model = !piece && modelImageUrl && !failed.includes(modelImageUrl) ? modelImageUrl : null;
+  const src = piece ?? model;
+  if (!src) return null;
+  return (
+    <figure className="igt-card igt-preview">
+      <img
+        className={`igt-preview__img${piece ? " igt-preview__img--fit" : ""}`}
+        src={src}
+        alt={piece ? "The piece" : "AI preview of the piece"}
+        onError={() => setFailed((list) => [...list, src])}
+      />
+      {model && (
+        <figcaption className="igt-preview__caption">AI preview — the real piece may look slightly different</figcaption>
+      )}
+    </figure>
+  );
+}
+
 function Spinner() {
   return <span className="igt-spinner" aria-hidden="true" />;
 }
@@ -203,7 +226,6 @@ export function InstagramTryOnPage() {
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
-  const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -335,29 +357,23 @@ export function InstagramTryOnPage() {
     setSelfie(photo);
     setCameraError(null);
     setSubmitError(null);
-    setConfirming(false);
     setView({ kind: "number" });
   }
 
-  function askToConfirm() {
-    setPhoneTouched(true);
-    setSubmitError(null);
-    const phoneOk = isValidIndianMobile(phone);
-    setConsentError(!consent);
-    if (phoneOk && consent) setConfirming(true);
-  }
-
+  // "Send to my WhatsApp": check the number and the consent box, then submit straight away.
   async function send() {
     if (!selfie || submitting) return;
-    setSubmitting(true);
+    setPhoneTouched(true);
     setSubmitError(null);
+    setConsentError(!consent);
+    if (!isValidIndianMobile(phone) || !consent) return;
+    setSubmitting(true);
     try {
       await submitTryOn(code, { selfie, phoneDigits: phone, consentText: consentText(shopName) });
       setSelfie(null);
       setView({ kind: "waiting" });
     } catch (err) {
       const errCode = err instanceof IgTryonError ? err.code : null;
-      setConfirming(false);
       switch (errCode) {
         case "already_sent":
           setView({ kind: "already_sent" });
@@ -499,16 +515,10 @@ export function InstagramTryOnPage() {
             ) : (
               <>
                 <Heading step={2}>See it on you before you buy.</Heading>
-                <figure className="igt-card igt-preview">
-                  {session.model_image_url ? (
-                    <img className="igt-preview__img" src={session.model_image_url} alt="AI preview of the piece" />
-                  ) : (
-                    <div className="igt-preview__img igt-preview__img--empty" />
-                  )}
-                  <figcaption className="igt-preview__caption">
-                    AI preview — the real piece may look slightly different
-                  </figcaption>
-                </figure>
+                <PreviewImage
+                  pieceImageUrl={session.piece_image_url ?? null}
+                  modelImageUrl={session.model_image_url ?? null}
+                />
                 {session.voucher_text && (
                   <p className="igt-voucher">
                     <span className="igt-voucher__mark" aria-hidden="true" />
@@ -525,7 +535,9 @@ export function InstagramTryOnPage() {
 
         {view.kind === "camera" && session && (
           <section>
-            <Heading step={3}>Take a selfie</Heading>
+            <Heading step={3}>
+              {cameraWindowFor(session.piece_type) === "hand" ? "Take a photo of your hand" : "Take a selfie"}
+            </Heading>
             {cameraError && <p className="igt-error igt-error--on-dark">{cameraError}</p>}
             <IgCamera pieceType={session.piece_type} onUsePhoto={handlePhoto} />
           </section>
@@ -550,7 +562,6 @@ export function InstagramTryOnPage() {
                   value={phone}
                   onChange={(event) => {
                     setPhone(cleanPhoneInput(event.target.value));
-                    setConfirming(false);
                   }}
                   onBlur={() => phone && setPhoneTouched(true)}
                   aria-invalid={phoneInvalid}
@@ -567,7 +578,6 @@ export function InstagramTryOnPage() {
                     onChange={(event) => {
                       setConsent(event.target.checked);
                       if (event.target.checked) setConsentError(false);
-                      setConfirming(false);
                     }}
                     disabled={submitting}
                   />
@@ -587,30 +597,9 @@ export function InstagramTryOnPage() {
 
             {submitError && <p className="igt-error">{submitError}</p>}
 
-            {confirming ? (
-              <div className="igt-confirm">
-                <p className="igt-confirm__text">
-                  We'll send it to <strong>{maskPhone(phone)}</strong> — correct?
-                </p>
-                <div className="igt-actions">
-                  <button type="button" className="igt-btn igt-btn--primary" onClick={() => void send()} disabled={submitting}>
-                    {submitting ? "Sending…" : "Yes, send"}
-                  </button>
-                  <button
-                    type="button"
-                    className="igt-btn igt-btn--secondary"
-                    onClick={() => setConfirming(false)}
-                    disabled={submitting}
-                  >
-                    Edit
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <button type="button" className="igt-btn igt-btn--primary" onClick={askToConfirm}>
-                Send to my WhatsApp
-              </button>
-            )}
+            <button type="button" className="igt-btn igt-btn--primary" onClick={() => void send()} disabled={submitting}>
+              {submitting ? "Sending…" : "Send to my WhatsApp"}
+            </button>
             <button
               type="button"
               className="igt-link"

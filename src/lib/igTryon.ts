@@ -14,6 +14,9 @@ export type IgSession = {
   allowed_cities: string[];
   piece_type: string | null;
   post_status: PostStatus;
+  /** The shop's own photo of the piece (shown first on step 2). Missing on older backends. */
+  piece_image_url?: string | null;
+  /** AI model image; may be null now. Fallback when there is no shop photo. */
   model_image_url: string | null;
   store_address: string | null;
   store_maps_url: string | null;
