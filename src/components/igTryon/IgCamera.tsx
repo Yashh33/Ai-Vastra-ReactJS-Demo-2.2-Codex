@@ -37,6 +37,12 @@ const NECK_EDGE =
   "M14 400 L14 350 C14 312 44 296 82 288 C104 283 112 270 112 248 L112 203 " +
   "A64 84 0 1 1 188 203 L188 248 C188 270 196 283 218 288 C256 296 286 312 286 350 L286 400";
 const NECK_FILL = `${NECK_EDGE} L286 404 L14 404 Z`;
+// The same edge drawn as two parts: the head oval (solid, the main guide) and the neck +
+// shoulders (thin dots). Both neck sides start where the oval ends, so the parts meet cleanly.
+const NECK_HEAD_EDGE = "M112 203 A64 84 0 1 1 188 203";
+const NECK_BODY_EDGE =
+  "M112 203 L112 248 C112 270 104 283 82 288 C44 296 14 312 14 350 L14 400 " +
+  "M188 203 L188 248 C188 270 196 283 218 288 C256 296 286 312 286 350 L286 400";
 // Hand: a tall window, fully rounded top and bottom.
 const HAND_X = 52;
 const HAND_Y = 36;
@@ -61,7 +67,10 @@ function SpotlightWindow({ shape, pieceType }: { shape: CameraWindow; pieceType:
       </defs>
       <rect className="igt-cam__dim" x="0" y="0" width="300" height="400" mask={`url(#${maskId})`} />
       {shape === "neck" ? (
-        <path className="igt-cam__edge" d={NECK_EDGE} vectorEffect="non-scaling-stroke" />
+        <>
+          <path className="igt-cam__edge igt-cam__edge--dots" d={NECK_BODY_EDGE} vectorEffect="non-scaling-stroke" />
+          <path className="igt-cam__edge" d={NECK_HEAD_EDGE} vectorEffect="non-scaling-stroke" />
+        </>
       ) : (
         <>
           <rect

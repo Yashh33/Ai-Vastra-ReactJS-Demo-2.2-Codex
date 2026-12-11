@@ -477,7 +477,7 @@
 }
 
 .igt-cam__dim {
-  fill: rgba(12, 10, 24, 0.68);
+  fill: rgba(12, 10, 24, 0.55);
 }
 
 .igt-cam__edge {
@@ -486,6 +486,13 @@
   stroke-width: 3; /* screen pixels (non-scaling stroke) */
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Neck + shoulders of the neck window: thin round dots, so the head oval leads. */
+.igt-cam__edge--dots {
+  stroke-width: 2;
+  stroke-opacity: 0.6;
+  stroke-dasharray: 2 7;
 }
 
 .igt-cam__marker {

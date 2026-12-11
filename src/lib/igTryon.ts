@@ -114,7 +114,10 @@ export function errorMessage(err: unknown): string {
     case "expired":
       return "This link has expired. Comment on the post again to get a new one.";
     case "daily_limit":
-      return "You've reached today's limit for try-ons. Please try again tomorrow.";
+      // The backend's own text names the limit (e.g. "...limit of 3 try-ons..."); ours only if it sent none.
+      return err.message && err.message !== GENERIC_ERROR
+        ? err.message
+        : "You've reached today's limit for try-ons. Please try again tomorrow.";
     case "rate_limited":
       return "Too many requests, please wait a minute and try again.";
     default:
