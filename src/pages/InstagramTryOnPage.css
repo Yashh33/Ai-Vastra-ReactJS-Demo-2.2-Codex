@@ -35,11 +35,6 @@
   box-sizing: border-box;
 }
 
-.igt--dark {
-  background: var(--mt-ink);
-  color: #fff;
-}
-
 /* ---------------------------------------------------------------- header / footer */
 
 .igt-header {
@@ -52,10 +47,6 @@
     calc(16px + env(safe-area-inset-left));
   background: var(--mt-ink);
   color: #fff;
-}
-
-.igt--dark .igt-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .igt-header__shop {
@@ -111,10 +102,6 @@
   font-size: 0.75rem;
 }
 
-.igt--dark .igt-footer {
-  color: rgba(255, 255, 255, 0.55);
-}
-
 .igt-footer__logo {
   height: 18px;
   width: auto;
@@ -126,10 +113,6 @@
   letter-spacing: 0.18em;
 }
 
-.igt--dark .igt-footer__text {
-  color: var(--mt-gold);
-}
-
 /* ---------------------------------------------------------------- layout and type */
 
 .igt-main {
@@ -137,59 +120,16 @@
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 24px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));
 }
 
 .igt-center {
   display: flex;
   justify-content: center;
   padding: 64px 0;
-}
-
-.igt-heading {
-  margin-bottom: 20px;
-}
-
-.igt-steps {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.igt-label {
-  display: block;
-  color: var(--mt-gold-text);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.igt--dark .igt-label {
-  color: var(--mt-gold);
-}
-
-.igt-dots {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.igt-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--mt-line);
-}
-
-.igt--dark .igt-dot {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.igt-dot--active,
-.igt--dark .igt-dot--active {
-  background: var(--mt-gold);
 }
 
 .igt-h {
@@ -232,9 +172,9 @@
 /* ---------------------------------------------------------------- cards */
 
 .igt-card {
-  margin: 0 0 16px;
-  padding: 24px 20px;
-  border: 1px solid var(--mt-line);
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #ece8de;
   border-radius: 16px;
   background: var(--mt-card);
   box-shadow: 0 1px 2px rgba(28, 27, 51, 0.04), 0 8px 24px rgba(28, 27, 51, 0.04);
@@ -246,7 +186,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 32px 20px;
+  padding: 28px 20px;
 }
 
 .igt-card--center > .igt-btn,
@@ -303,9 +243,13 @@
 }
 
 .igt-btn--gold {
-  min-height: 56px;
+  min-height: 52px;
   background: var(--mt-gold);
   color: var(--mt-ink);
+}
+
+.igt-btn--outline {
+  min-height: 48px;
 }
 
 .igt-btn:focus-visible,
@@ -351,37 +295,57 @@
   pointer-events: none;
 }
 
-/* ---------------------------------------------------------------- city pills */
+/* ---------------------------------------------------------------- A. city */
+
+.igt-city {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.igt-city__label {
+  margin: 0;
+  color: var(--mt-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 
 .igt-pills {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .igt-pill {
-  min-height: 56px;
-  padding: 0 20px;
-  border: 1px solid var(--mt-line);
+  position: relative;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid #dad6cc;
   border-radius: 999px;
   background: #fff;
   color: var(--mt-ink);
   font-family: var(--igt-body);
-  font-size: 1.02rem;
+  font-size: 0.92rem;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.igt-pill:hover:not(:disabled) {
-  border-color: var(--mt-purple);
+/* 36px to look at, 44px to tap. */
+.igt-pill::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  bottom: -4px;
+  left: 0;
 }
 
 .igt-pill--selected,
 .igt-pill--selected:disabled {
-  border-color: var(--mt-purple);
-  background: var(--mt-purple);
-  color: #fff;
+  border-color: var(--mt-ink);
+  background: var(--mt-ink);
+  color: var(--mt-cream);
   opacity: 1;
 }
 
@@ -390,52 +354,276 @@
   cursor: default;
 }
 
-/* ---------------------------------------------------------------- preview */
-
-.igt-preview {
-  padding: 12px;
+.igt-outside {
+  margin-top: 6px;
 }
 
-.igt-preview__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
+/* ---------------------------------------------------------------- B. product */
+
+.igt-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.igt-product__thumb {
+  flex: none;
+  width: 96px;
+  height: 96px;
   border-radius: 12px;
   object-fit: cover;
   background: var(--mt-cream);
 }
 
-/* The shop's own photo: show the whole piece, never crop it. */
-.igt-preview__img--fit {
-  object-fit: contain;
-  background: #fff;
+.igt-product__title {
+  margin: 0;
+  font-family: var(--igt-head);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-.igt-preview__caption {
-  margin-top: 10px;
-  color: var(--mt-muted);
-  font-size: 0.8rem;
-  text-align: center;
+.igt-product__voucher {
+  margin: 6px 0 0;
+  color: var(--mt-gold-text);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.igt-voucher {
+/* ---------------------------------------------------------------- C + D. numbered cards */
+
+.igt-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.igt-step__head {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border-left: 3px solid var(--mt-gold);
-  border-radius: 8px;
-  background: #fbf4e6;
-  font-size: 0.92rem;
+  margin: 0;
+  font-family: var(--igt-head);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-.igt-voucher__mark {
+.igt-step__num {
+  display: inline-flex;
   flex: none;
-  width: 8px;
-  height: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--mt-gold);
+  background: var(--mt-ink);
+  color: var(--mt-cream);
+  font-family: var(--igt-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.igt-step__num--done {
+  background: #2e7d4f;
+}
+
+.igt-step__num svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.igt-step__text {
+  margin: 0;
+  color: var(--mt-muted);
+  font-size: 0.9rem;
+}
+
+.igt-step .igt-actions {
+  gap: 10px;
+}
+
+.igt-btn__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.igt-photo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.igt-photo__thumb {
+  flex: none;
+  width: 72px;
+  height: 96px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--mt-cream);
+}
+
+.igt-photo__ready {
+  margin: 0;
+  font-weight: 600;
+}
+
+.igt-photo .igt-link {
+  margin: 0;
+  padding-left: 0;
+}
+
+.igt-send:disabled.igt-send--blocked {
+  background: #b9b4c9;
+  color: #fff;
+  opacity: 1;
+}
+
+.igt-hint {
+  margin: -2px 0 0;
+  color: var(--mt-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- E. after sending */
+
+.igt-status > .igt-text:first-of-type {
+  margin-top: 8px;
+}
+
+.igt-spinner--small {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+}
+
+.igt-status__voucher {
+  margin: 8px 0 0;
+  color: var(--mt-gold-text);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- camera sheet */
+
+.igt-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(12, 10, 24, 0.6);
+  animation: igt-fade 0.2s ease-out;
+}
+
+.igt-sheet {
+  position: fixed;
+  top: 40px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px 20px 0 0;
+  background: var(--mt-ink);
+  color: #fff;
+  animation: igt-sheet-up 0.25s ease-out;
+}
+
+.igt-sheet__handle {
+  flex: none;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.igt-sheet__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.igt-sheet__title {
+  margin: 0;
+  font-family: var(--igt-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.igt-sheet__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--mt-cream);
+  cursor: pointer;
+}
+
+.igt-sheet__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.igt-sheet__close:focus-visible {
+  outline: 2px solid var(--mt-gold);
+  outline-offset: 2px;
+}
+
+/* Keep the camera, its controls and the privacy line on one screen where possible. */
+.igt-sheet .igt-cam__frame {
+  width: min(100%, max(220px, calc((100vh - 330px) * 0.75)));
+  width: min(100%, max(220px, calc((100dvh - 330px) * 0.75)));
+}
+
+@keyframes igt-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes igt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* ---------------------------------------------------------------- camera */
@@ -768,7 +956,7 @@
 }
 
 .igt-consent {
-  margin-top: 20px;
+  margin-top: 4px;
 }
 
 .igt-check {
@@ -844,7 +1032,7 @@
 /* ---------------------------------------------------------------- messages */
 
 .igt-error {
-  margin: 0 0 16px;
+  margin: 0;
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--mt-error-bg);
@@ -919,6 +1107,6 @@
 
 @media (min-width: 560px) {
   .igt-main {
-    padding-top: 40px;
+    padding-top: 24px;
   }
 }

@@ -161,9 +161,15 @@ function stopStream(stream: MediaStream | null) {
   stream?.getTracks().forEach((track) => track.stop());
 }
 
+/** A photo picked from the gallery -> upright JPEG, long side <= 1536 (same limit as the camera). */
+export function prepareGalleryPhoto(file: File): Promise<Blob> {
+  return normalizeToJpeg(file, { maxEdge: MAX_EDGE });
+}
+
 type Props = {
   pieceType: string | null;
-  onUsePhoto: (photo: Blob) => void;
+  /** `mirrored`: a front-camera photo, shown mirrored in previews (the photo itself is not). */
+  onUsePhoto: (photo: Blob, mirrored: boolean) => void;
 };
 
 export function IgCamera({ pieceType, onUsePhoto }: Props) {
@@ -293,7 +299,7 @@ export function IgCamera({ pieceType, onUsePhoto }: Props) {
     setBusy(true);
     setError(null);
     try {
-      const jpeg = await normalizeToJpeg(file, { maxEdge: MAX_EDGE });
+      const jpeg = await prepareGalleryPhoto(file);
       release();
       setPhotoMirrored(false);
       setPhoto(jpeg);
@@ -333,7 +339,7 @@ export function IgCamera({ pieceType, onUsePhoto }: Props) {
           />
         </div>
         <div className="igt-actions">
-          <button type="button" className="igt-btn igt-btn--primary" onClick={() => onUsePhoto(photo)}>
+          <button type="button" className="igt-btn igt-btn--primary" onClick={() => onUsePhoto(photo, photoMirrored)}>
             Use this photo
           </button>
           <button type="button" className="igt-btn igt-btn--secondary igt-btn--on-dark" onClick={retake}>
