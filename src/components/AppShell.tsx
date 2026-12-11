@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { useMe } from "../lib/queries";
+import { useIgPosts } from "../lib/igShop";
+import { shopModules, useMe } from "../lib/queries";
 import {
   loadRazorpayCheckoutScript,
   openRazorpayCheckout,
@@ -50,6 +51,16 @@ function CarouselIcon() {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
 function PersonIcon() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden focusable="false">
@@ -75,6 +86,10 @@ export function AppShell() {
 
   const shopHeaderText = meError ? "" : (me?.header_display_text || me?.shop_name || "").trim();
   const creditBalance = meError ? "?" : formatCredits(me?.credits_balance);
+  // Module switches: Fabrics = Generate / Browse / Carousel; Instagram = the Instagram tab.
+  const modules = shopModules(meError ? undefined : me);
+  const { data: igPosts } = useIgPosts(modules.instagram);
+  const igOffCount = igPosts?.pages[0]?.off_count ?? 0;
 
   const activeTab =
     location.pathname === "/" || location.pathname === "/generate"
@@ -83,7 +98,9 @@ export function AppShell() {
         ? "browse"
         : location.pathname === "/carousel"
           ? "carousel"
-          : "";
+          : location.pathname === "/instagram"
+            ? "instagram"
+            : "";
 
   // The profile menu closes on a tap outside it, on Escape, and when the page changes.
   useEffect(() => {
@@ -228,33 +245,56 @@ export function AppShell() {
       </div>
 
       <nav className="app-bottom-nav" aria-label="Primary navigation">
-        <button
-          className={`nav-tab ${activeTab === "generate" ? "active" : ""}`}
-          type="button"
-          onClick={() => navigate("/generate")}
-        >
-          <ScissorsIcon />
-          <span>Generate</span>
-          {activeTab === "generate" ? <span className="nav-dot" /> : null}
-        </button>
-        <button
-          className={`nav-tab ${activeTab === "browse" ? "active" : ""}`}
-          type="button"
-          onClick={() => navigate("/browse")}
-        >
-          <GridIcon />
-          <span>Browse</span>
-          {activeTab === "browse" ? <span className="nav-dot" /> : null}
-        </button>
-        <button
-          className={`nav-tab ${activeTab === "carousel" ? "active" : ""}`}
-          type="button"
-          onClick={() => navigate("/carousel")}
-        >
-          <CarouselIcon />
-          <span>Carousel</span>
-          {activeTab === "carousel" ? <span className="nav-dot" /> : null}
-        </button>
+        {modules.fabrics ? (
+          <>
+            <button
+              className={`nav-tab ${activeTab === "generate" ? "active" : ""}`}
+              type="button"
+              onClick={() => navigate("/generate")}
+            >
+              <ScissorsIcon />
+              <span>Generate</span>
+              {activeTab === "generate" ? <span className="nav-dot" /> : null}
+            </button>
+            <button
+              className={`nav-tab ${activeTab === "browse" ? "active" : ""}`}
+              type="button"
+              onClick={() => navigate("/browse")}
+            >
+              <GridIcon />
+              <span>Browse</span>
+              {activeTab === "browse" ? <span className="nav-dot" /> : null}
+            </button>
+            <button
+              className={`nav-tab ${activeTab === "carousel" ? "active" : ""}`}
+              type="button"
+              onClick={() => navigate("/carousel")}
+            >
+              <CarouselIcon />
+              <span>Carousel</span>
+              {activeTab === "carousel" ? <span className="nav-dot" /> : null}
+            </button>
+          </>
+        ) : null}
+        {modules.instagram ? (
+          <button
+            className={`nav-tab ${activeTab === "instagram" ? "active" : ""}`}
+            type="button"
+            onClick={() => navigate("/instagram")}
+            aria-label={igOffCount > 0 ? `Instagram, ${igOffCount} posts with try-on off` : undefined}
+          >
+            <span className="nav-icon-wrap">
+              <InstagramIcon />
+              {igOffCount > 0 ? (
+                <span className="nav-badge" aria-hidden="true">
+                  {igOffCount > 99 ? "99+" : igOffCount}
+                </span>
+              ) : null}
+            </span>
+            <span>Instagram</span>
+            {activeTab === "instagram" ? <span className="nav-dot" /> : null}
+          </button>
+        ) : null}
       </nav>
     </div>
   );

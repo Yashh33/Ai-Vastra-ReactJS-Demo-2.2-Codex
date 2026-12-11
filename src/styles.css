@@ -225,6 +225,29 @@ h2 { font-size: 1rem; font-weight: 700; }
   margin-top: -2px;
 }
 
+/* Instagram tab: red count of posts whose try-on is off. */
+.nav-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border: 2px solid var(--mt-card);
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 13px;
+  text-align: center;
+}
+
 /* Screen base */
 .screen {
   min-height: 100%;

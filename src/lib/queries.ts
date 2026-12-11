@@ -9,7 +9,15 @@ export type MeResponse = ShopContext & {
   shop_name?: string | null;
   header_display_text?: string | null;
   credits_balance?: number | null;
+  /** Module switches. Missing (older backend) = Fabrics on, Instagram off, as before. */
+  fabrics_enabled?: boolean;
+  ig_enabled?: boolean;
 };
+
+/** Which parts of the app this shop has: Fabrics (Generate / Browse / Carousel) and Instagram. */
+export function shopModules(me: MeResponse | undefined) {
+  return { fabrics: me?.fabrics_enabled !== false, instagram: me?.ig_enabled === true };
+}
 
 export function useMe() {
   const { accessToken } = useAuth();

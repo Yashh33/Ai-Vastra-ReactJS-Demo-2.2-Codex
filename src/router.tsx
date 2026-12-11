@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { AppShell } from "./components/AppShell";
+import { FabricsRoute } from "./components/FabricsRoute";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 const BrowsePage = lazy(() => import("./pages/BrowsePage").then((m) => ({ default: m.BrowsePage })));
@@ -23,6 +24,9 @@ const RecentTryOnsPage = lazy(() =>
 );
 const InstagramTryOnPage = lazy(() =>
   import("./pages/InstagramTryOnPage").then((m) => ({ default: m.InstagramTryOnPage }))
+);
+const InstagramShopPage = lazy(() =>
+  import("./pages/InstagramShopPage").then((m) => ({ default: m.InstagramShopPage }))
 );
 const ScreenPage = lazy(() => import("./pages/ScreenPage").then((m) => ({ default: m.ScreenPage })));
 const UploadTestPage = lazy(() => import("./pages/UploadTestPage").then((m) => ({ default: m.UploadTestPage })));
@@ -48,14 +52,17 @@ export function AppRouter() {
           <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/create-looks" element={<HomePage />} />
-            <Route path="/generate" element={<GeneratePage />} />
-            <Route path="/browse" element={<BrowsePage />} />
+            <Route element={<FabricsRoute />}>
+              <Route path="/generate" element={<GeneratePage />} />
+              <Route path="/browse" element={<BrowsePage />} />
+              <Route path="/carousel" element={<CarouselPage />} />
+            </Route>
+            <Route path="/instagram" element={<InstagramShopPage />} />
             <Route path="/catalog" element={<CatalogPage />} />
             <Route path="/fabric-silo" element={<FabricSiloPage />} />
             <Route path="/output-history" element={<OutputHistoryPage />} />
             <Route path="/output-viewer" element={<OutputViewerPage />} />
             <Route path="/match-color" element={<MatchColorPage />} />
-            <Route path="/carousel" element={<CarouselPage />} />
             <Route path="/recent-tryons" element={<RecentTryOnsPage />} />
             <Route path="/upload-test" element={<UploadTestPage />} />
           </Route>
