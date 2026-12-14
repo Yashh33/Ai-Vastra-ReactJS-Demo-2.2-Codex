@@ -11,6 +11,7 @@ import { useAuth } from "./auth";
 export type IgConnection = {
   connected: boolean;
   ig_username: string | null;
+  profile_picture_url?: string | null; // not sent by the backend yet: the tab shows a letter instead
   connected_at: string | null;
   token_expired: boolean;
   configured: boolean;

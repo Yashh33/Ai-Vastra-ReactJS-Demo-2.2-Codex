@@ -109,6 +109,26 @@ function PostPicture({ post, className }: { post: Pick<IgPost, "display_url" | "
   );
 }
 
+/** Which Instagram account is connected: its picture (or the username's first letter) and @username. */
+function AccountCard({ username, pictureUrl }: { username: string; pictureUrl?: string | null }) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  return (
+    <div className="igs-card igs-account">
+      {pictureUrl && pictureUrl !== failedUrl ? (
+        <img className="igs-account__picture" src={pictureUrl} alt="" onError={() => setFailedUrl(pictureUrl)} />
+      ) : (
+        <span className="igs-account__picture igs-account__picture--letter" aria-hidden="true">
+          {(username.match(/[a-z0-9]/i)?.[0] ?? username.charAt(0)).toUpperCase()}
+        </span>
+      )}
+      <div className="igs-account__text">
+        <p className="igs-muted">Connected as</p>
+        <p className="igs-account__name">@{username}</p>
+      </div>
+    </div>
+  );
+}
+
 function PostCard({ post, onSetup }: { post: IgPost; onSetup: (post: IgPost) => void }) {
   const live = post.status === "live";
   const when = formatWhen(post.posted_at);
@@ -566,6 +586,9 @@ export function InstagramShopPage() {
         </>
       ) : (
         <>
+          {connection.data?.ig_username && (
+            <AccountCard username={connection.data.ig_username} pictureUrl={connection.data.profile_picture_url} />
+          )}
           {notice && (
             <div className="igs-card igs-alert igs-alert--ok" role="status">
               <p>{notice}</p>
